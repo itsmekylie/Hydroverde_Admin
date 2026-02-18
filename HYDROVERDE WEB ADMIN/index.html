@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HydroVerde Admin Dashboard</title>
+  <!-- Using only Font Awesome 6 (latest) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Login Page -->
+<div class="container" id="loginPage">
+  <!-- Profile Logo with Image -->
+  <div class="profile-logo">
+    <div class="logo-circle">
+      <img src="images/logo.png" alt="Admin Profile" class="profile-image">
+    </div>
+  </div>
+  
+  <!-- Welcome Message -->
+  <div class="welcome-section">
+    <p class="welcome-subtitle">ADMIN LOGIN</p>
+  </div>
+
+  <!-- Login Form -->
+  <div class="login-form">
+    <div class="form-group">
+      <label class="input-label">Username</label>
+      <input type="email" id="username" placeholder="username" required>
+    </div>
+    
+    <div class="form-group">
+      <label class="input-label">Password</label>
+      <input type="password" id="password" placeholder="········" required>
+    </div>
+
+    <div class="options">
+      <label class="checkbox-container">
+        <input type="checkbox" id="remember">
+        <span class="checkmark"></span>
+        Remember me
+      </label>
+      <a href="#" class="forgot">Forget password?</a>
+    </div>
+
+    <button onclick="login()" class="login-btn">Login</button>
+  </div>
+
+  <!-- Signup Section -->
+  <div class="signup">
+    <p>Not a member yet? <a href="#">Sign up</a></p>
+  </div>
+</div>
+
+  
+
+
+
+  <!-- Logout Confirmation Modal -->
+<div id="logoutModal" class="modal" style="display: none;">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h3>Confirm Logout</h3>
+        <p>Are you sure you want to logout?</p>
+        <div class="modal-actions">
+            <button id="cancelLogout" class="btn-secondary">Cancel</button>
+            <button id="confirmLogout" class="btn-primary">Yes, Logout</button>
+        </div>
+    </div>
+</div>
+
+
+  
+
+  <!-- Dashboard (hidden by default) -->
+  <div id="dashboard" style="display:none;">
+    <!-- Dashboard Header -->
+    <header class="dashboard-header">
+      <div class="logo">
+        <img src="images/logo1.png" alt="Logo">
+        <span>HydroVerde Admin</span>
+      </div>
+
+      <div class="search-bar">
+        <input type="text" placeholder="Search users, devices, or activities...">
+        <button><i class="fas fa-search"></i></button>
+      </div>
+
+      <div class="header-actions">
+        <label class="toggle-switch">
+          <input type="checkbox" id="darkModeToggle">
+          <span class="slider"></span>
+          <span class="toggle-label">Dark Mode</span>
+        </label>
+        <div class="user-profile">
+          <img src="images/admin.png" alt="User">
+          <span>Singko<br><small>System Admin</small></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sidebar Navigation -->
+<nav class="sidebar">
+  <ul>
+    <li class="menu-title">MAIN NAVIGATION</li>
+     <li>
+            <a href="#" class="nav-link" data-target="dashboardView">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Dashboard</span>
+            </a>
+        </li>
+        <li>
+            <a href="#" class="nav-link" data-target="userManagementView">
+                <i class="fas fa-users"></i>
+                <span>User Management</span>
+            </a>
+        </li>
+        <li>
+            <a href="#" class="nav-link" data-target="activityMonitoringView">
+                <i class="fas fa-chart-line"></i>
+                <span>Activity Monitoring</span>
+            </a>
+        </li>
+        <li>
+            <a href="#" class="nav-link" data-target="deviceMonitoringView">
+                <i class="fas fa-laptop"></i>
+                <span>Device Monitoring</span>
+            </a>
+        </li>
+        <li>
+            <a href="#" class="nav-link active" data-target="alertsNotifications">
+                <i class="fas fa-bell"></i>
+                <span>Alerts & Notifications</span>
+            </a>
+        </li>
+        <li>
+            <a href="#" class="nav-link" data-target="feedbackSupportView">
+                <i class="fas fa-comments"></i>
+                <span>Feedback & Support</span>
+            </a>
+        </li>
+        <li>
+            <a href="#" class="nav-link" data-target="settingsView">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+        </li>
+        <li>
+       <a href="#" class="nav-link" id="logoutBtn">
+         <i class="fas fa-sign-out-alt"></i>
+         <span>Logout</span>
+    </a>
+    </li>
+    </ul>
+</nav>
+
+
+
+
+        <!-- Dashboard Content -->
+    <main class="dashboard-content" id="mainContent">
+      <!-- Dashboard Overview (default view) -->
+      <div id="dashboardView" class="page-view" style="display: none;">
+        <h2>Dashboard Overview</h2>
+        <p>Welcome back! Here's what's happening in your system today.</p>
+          
+        <!-- Stats Cards - Fixed Layout -->
+        <div class="content-grid">
+          <div class="card">
+            <div class="card-icon users">
+              <i class="fas fa-users"></i>
+            </div>
+            <div class="card-content">
+              <h3>TOTAL USERS</h3>
+              <div class="stat">1,248</div>
+              <div class="trend up">
+                <i class="fas fa-arrow-up"></i> 4.2% since last week
+              </div>
+            </div>
+          </div>
+          
+          <div class="card">
+            <div class="card-icon devices">
+              <i class="fas fa-tablet-alt"></i>
+            </div>
+            <div class="card-content">
+              <h3>ACTIVE DEVICES</h3>
+              <div class="stat">879</div>
+              <div class="trend up">
+                <i class="fas fa-arrow-up"></i> 2.8% since yesterday
+              </div>
+            </div>
+          </div>
+          
+          <div class="card">
+            <div class="card-icon sessions">
+              <i class="fas fa-chart-line"></i>
+            </div>
+            <div class="card-content">
+              <h3>ACTIVE SESSIONS</h3>
+              <div class="stat">342</div>
+              <div class="trend down">
+                <i class="fas fa-arrow-down"></i> 1.3% since yesterday
+              </div>
+            </div>
+          </div>
+          
+          <div class="card">
+            <div class="card-icon alerts">
+              <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <div class="card-content">
+              <h3>ALERTS</h3>
+              <div class="stat">7</div>
+              <div class="trend neutral">
+                3 new since yesterday
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Dashboard Sections -->
+        <div class="dashboard-sections">
+          <div class="section-card">
+            <div class="section-header">
+              <h3>User Activity Trends</h3>
+              <div class="time-filters">
+                <span class="time-filter active">Daily</span>
+                <span class="time-filter">Weekly</span>
+                <span class="time-filter">Monthly</span>
+              </div>
+            </div>
+            <div class="chart-placeholder">
+              <i class="fas fa-chart-line"></i> Activity Chart
+            </div>
+          </div>
+          
+          <div class="section-card">
+            <div class="section-header">
+              <h3>System Health</h3>
+            </div>
+            <div class="system-health">
+              <div class="health-score">98.7%</div>
+              <div class="health-status">
+                <i class="fas fa-check-circle"></i> Optimal - All systems normal
+              </div>
+            </div>
+          </div>
+          
+          <div class="section-card">
+            <div class="section-header">
+              <h3>User Distribution</h3>
+            </div>
+            <div class="distribution-placeholder">
+              <i class="fas fa-chart-pie"></i> Distribution Chart
+            </div>
+          </div>
+        </div>
+        
+        <!-- Recent Activity and Alerts Section -->
+        <div class="activity-alerts-container">
+          <!-- Recent User Activity -->
+          <div class="section-card">
+            <div class="section-header">
+              <h3>Recent User Activity</h3>
+              <a href="#" class="view-all-link">View All</a>
+            </div>
+            <ul class="activity-list">
+              <li class="activity-item">
+                <div class="activity-profile">
+                  <img src="images/user1.jpg" alt="Emma Wilson" class="user-avatar">
+                </div>
+                <div class="activity-content">
+                  <div class="activity-header">
+                    <div class="activity-user">Emma Wilson</div>
+                    <div class="activity-time">2 mins ago</div>
+                  </div>
+                  <div class="activity-desc">Updated profile information</div>
+                </div>
+              </li>
+              <li class="activity-item">
+                <div class="activity-profile">
+                  <img src="images/user2.png" alt="Marcus Chen" class="user-avatar">
+                </div>
+                <div class="activity-content">
+                  <div class="activity-header">
+                    <div class="activity-user">Marcus Chen</div>
+                    <div class="activity-time">15 mins ago</div>
+                  </div>
+                  <div class="activity-desc">Changed password</div>
+                </div>
+              </li>
+              <li class="activity-item">
+                <div class="activity-profile">
+                  <img src="images/user3.png" alt="Sophia Rodriguez" class="user-avatar">
+                </div>
+                <div class="activity-content">
+                  <div class="activity-header">
+                    <div class="activity-user">Sophia Rodriguez</div>
+                    <div class="activity-time">42 mins ago</div>
+                  </div>
+                  <div class="activity-desc">Uploaded new document</div>
+                </div>
+              </li>
+              <li class="activity-item">
+                <div class="activity-profile">
+                  <img src="images/user1.jpg" alt="James Thompson" class="user-avatar">
+                </div>
+                <div class="activity-content">
+                  <div class="activity-header">
+                    <div class="activity-user">James Thompson</div>
+                    <div class="activity-time">1 hour ago</div>
+                  </div>
+                  <div class="activity-desc">Modified access permissions</div>
+                </div>
+              </li>
+            </ul>
+          </div>
+          
+          <!-- Recent Alerts -->
+          <div class="section-card">
+            <div class="section-header">
+              <h3>Recent Alerts</h3>
+              <a href="#" class="view-all-link">View All</a>
+            </div>
+            <ul class="alerts-list">
+              <li class="alert-item">
+                <div class="alert-content">
+                  <div class="alert-header">
+                    <div class="alert-title">Failed Login Attempts</div>
+                    <div class="alert-time">10 mins ago</div>
+                  </div>
+                  <div class="alert-desc">Multiple failed login attempts for user admin@example.com</div>
+                </div>
+                <div class="alert-actions">
+                  <button class="alert-btn btn-investigate">Investigate</button>
+                  <button class="alert-btn btn-dismiss">Dismiss</button>
+                </div>
+              </li>
+              <li class="alert-item">
+                <div class="alert-content">
+                  <div class="alert-header">
+                    <div class="alert-title">Server Load High</div>
+                    <div class="alert-time">25 mins ago</div>
+                  </div>
+                  <div class="alert-desc">Database server DB-03 experiencing high CPU usage (92%)</div>
+                </div>
+                <div class="alert-actions">
+                  <button class="alert-btn btn-investigate">Investigate</button>
+                  <button class="alert-btn btn-dismiss">Dismiss</button>
+                </div>
+              </li>
+              <li class="alert-item">
+                <div class="alert-content">
+                  <div class="alert-header">
+                    <div class="alert-title">System Update Available</div>
+                    <div class="alert-time">1 hour ago</div>
+                  </div>
+                  <div class="alert-desc">New security patch v2.4.1 is available for installation</div>
+                </div>
+                <div class="alert-actions">
+                  <button class="alert-btn btn-update">Update Now</button>
+                  <button class="alert-btn btn-dismiss">Schedule</button>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+
+
+      
+      
+      <!-- User Management View (hidden by default) -->
+      <div id="userManagementView" class="page-view" style="display: none;">
+        <div class="page-header">
+          <h2>User Management</h2>
+          <p>Manage and monitor all system users</p>
+        </div>
+        
+        <div class="management-actions">
+          <button class="btn-primary" id="addUserBtn">
+            <i class="fas fa-plus"></i> Add New User
+          </button>
+          <button class="btn-secondary">
+            <i class="fas fa-download"></i> Export
+          </button>
+        </div>
+        
+        <div class="stats-card">
+          <h3>Registered Users <span class="count">(243)</span></h3>
+        </div>
+        
+        <div class="filters-container">
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search users..." id="userSearch">
+          </div>
+          
+          <div class="filter-dropdown">
+            <select id="roleFilter">
+              <option value="">Filter by Role</option>
+              <option value="admin">Admin</option>
+              <option value="user">User</option>
+              <option value="moderator">Moderator</option>
+            </select>
+          </div>
+          
+          <div class="filter-dropdown">
+            <select id="statusFilter">
+              <option value="">Filter by Status</option>
+              <option value="active">Active</option>
+              <option value="inactive">Inactive</option>
+              <option value="suspended">Suspended</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="table-container">
+          <table class="users-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Registration Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="user-info">
+                    <div class="user-avatar-small">
+                      <img src="images/user1.jpg" alt="Sarah Johnson">
+                    </div>
+                    <div class="user-details">
+                      <div class="user-name">Sarah Johnson</div>
+                      <div class="user-id">ID: 4U3R-2458</div>
+                    </div>
+                  </div>
+                </td>
+                <td>sarah.johnson@example.com</td>
+                <td><span class="badge role-user">User</span></td>
+                <td><span class="badge status-active">Active</span></td>
+                <td>May 12, 2023</td>
+                <td>
+                  <div class="action-buttons">
+                    <button class="btn-icon" title="Edit"><i class="fas fa-edit"></i></button>
+                    <button class="btn-icon" title="Delete"><i class="fas fa-trash"></i></button>
+                    <button class="btn-icon" title="View Details"><i class="fas fa-eye"></i></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="user-info">
+                    <div class="user-avatar-small">
+                      <img src="images/user2.png" alt="Michael Chen">
+                    </div>
+                    <div class="user-details">
+                      <div class="user-name">Michael Chen</div>
+                      <div class="user-id">ID: 4U3R-1892</div>
+                    </div>
+                  </div>
+                </td>
+                <td>michael.chen@example.com</td>
+                <td><span class="badge role-user">User</span></td>
+                <td><span class="badge status-active">Active</span></td>
+                <td>June 9, 2023</td>
+                <td>
+                  <div class="action-buttons">
+                    <button class="btn-icon" title="Edit"><i class="fas fa-edit"></i></button>
+                    <button class="btn-icon" title="Delete"><i class="fas fa-trash"></i></button>
+                    <button class="btn-icon" title="View Details"><i class="fas fa-eye"></i></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="user-info">
+                    <div class="user-avatar-small">
+                      <img src="images/user3.png" alt="Emily Rodriguez">
+                    </div>
+                    <div class="user-details">
+                      <div class="user-name">Emily Rodriguez</div>
+                      <div class="user-id">ID: 4U3R-3671</div>
+                    </div>
+                  </div>
+                </td>
+                <td>emily.rodriguez@example.com</td>
+                <td><span class="badge role-user">User</span></td>
+                <td><span class="badge status-inactive">Inactive</span></td>
+                <td>April 18, 2023</td>
+                <td>
+                  <div class="action-buttons">
+                    <button class="btn-icon" title="Edit"><i class="fas fa-edit"></i></button>
+                    <button class="btn-icon" title="Delete"><i class="fas fa-trash"></i></button>
+                    <button class="btn-icon" title="View Details"><i class="fas fa-eye"></i></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="user-info">
+                    <div class="user-avatar-small">
+                      <img src="images/user1.jpg" alt="David Wilson">
+                    </div>
+                    <div class="user-details">
+                      <div class="user-name">David Wilson</div>
+                      <div class="user-id">ID: 4U3R-4209</div>
+                    </div>
+                  </div>
+                </td>
+                <td>david.wilson@example.com</td>
+                <td><span class="badge role-user">User</span></td>
+                <td><span class="badge status-active">Active</span></td>
+                <td>July 25, 2023</td>
+                <td>
+                  <div class="action-buttons">
+                    <button class="btn-icon" title="Edit"><i class="fas fa-edit"></i></button>
+                    <button class="btn-icon" title="Delete"><i class="fas fa-trash"></i></button>
+                    <button class="btn-icon" title="View Details"><i class="fas fa-eye"></i></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="user-info">
+                    <div class="user-avatar-small">
+                      <img src="images/user2.png" alt="Olivia Thompson">
+                    </div>
+                    <div class="user-details">
+                      <div class="user-name">Olivia Thompson</div>
+                      <div class="user-id">ID: 4U3R-5183</div>
+                    </div>
+                  </div>
+                </td>
+                <td>olivia.thompson@example.com</td>
+                <td><span class="badge role-user">User</span></td>
+                <td><span class="badge status-active">Active</span></td>
+                <td>August 9, 2023</td>
+                <td>
+                  <div class="action-buttons">
+                    <button class="btn-icon" title="Edit"><i class="fas fa-edit"></i></button>
+                    <button class="btn-icon" title="Delete"><i class="fas fa-trash"></i></button>
+                    <button class="btn-icon" title="View Details"><i class="fas fa-eye"></i></button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        
+        <div class="pagination">
+          <div class="pagination-info">
+            Showing 1 to 5 of 24 users
+          </div>
+          <div class="pagination-controls">
+            <button class="pagination-btn" disabled>Previous</button>
+            <button class="pagination-btn active">1</button>
+            <button class="pagination-btn">2</button>
+            <button class="pagination-btn">3</button>
+            <button class="pagination-btn">Next</button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Add User Modal -->
+      <div id="addUserModal" class="modal">
+        <div class="modal-content large-modal">
+          <span class="close">&times;</span>
+          <h2>Add New User</h2>
+          
+          <form id="addUserForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="firstName">First Name</label>
+                <input type="text" id="firstName" required>
+              </div>
+              <div class="form-group">
+                <label for="lastName">Last Name</label>
+                <input type="text" id="lastName" required>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" required>
+            </div>
+            
+            <div class="form-row">
+              <div class="form-group">
+                <label for="role">Role</label>
+                <select id="role" required>
+                  <option value="">Select Role</option>
+                  <option value="user">User</option>
+                  <option value="admin">Admin</option>
+                  <option value="moderator">Moderator</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="status">Status</label>
+                <select id="status" required>
+                  <option value="">Select Status</option>
+                  <option value="active">Active</option>
+                  <option value="inactive">Inactive</option>
+                </select>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="password">Password</label>
+              <input type="password" id="password" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="confirmPassword">Confirm Password</label>
+              <input type="password" id="confirmPassword" required>
+            </div>
+            
+            <div class="form-actions">
+              <button type="button" class="btn-cancel" id="cancelAddUser">Cancel</button>
+              <button type="submit" class="btn-confirm">Add User</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+
+
+
+
+
+<!-- Activity Monitoring Section -->
+<div id="activityMonitoringView" class="page-view" style="display: none;">
+    <div class="page-header">
+        <h2>Activity Monitoring</h2>
+        <p>Monitor user sessions, activity logs and usage patterns</p>
+    </div>
+
+    <div class="activity-monitoring-grid">
+        <!-- Left Column -->
+        <div class="monitoring-left-column">
+            <!-- Login History -->
+            <div class="monitoring-section">
+                <div class="section-header">
+                    <h3>Login History</h3>
+                    <div class="time-period-selector">
+                        <label>Time period:</label>
+                        <select class="time-period-dropdown">
+                            <option>Last 24 hours</option>
+                            <option>Last 7 days</option>
+                            <option>Last 30 days</option>
+                            <option>Last 3 months</option>
+                        </select>
+                    </div>
+                </div>
+
+                <table class="activity-table">
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Login Time</th>
+                            <th>Location</th>
+                            <th>Device</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="user-info-cell">
+                                    <div class="user-avatar-table">SJ</div>
+                                    <div class="user-details-table">
+                                        <div class="user-name-table">Sarah Johnson</div>
+                                        <div class="user-email-table">sarah.johnson@example.com</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Today, 10:23 AM</td>
+                            <td>Guar</td>
+                            <td>Chrome / Windows</td>
+                            <td><span class="status-badge status-active">Active</span></td>
+                        </tr>
+                        <td>
+                                <div class="user-info-cell">
+                                    <div class="user-avatar-table">SJ</div>
+                                    <div class="user-details-table">
+                                        <div class="user-name-table">Sarah Johnson</div>
+                                        <div class="user-email-table">sarah.johnson@example.com</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Today, 10:23 AM</td>
+                            <td>Guar</td>
+                            <td>Chrome / Windows</td>
+                            <td><span class="status-badge status-active">Active</span></td>
+                        </tr>
+                        <td>
+                                <div class="user-info-cell">
+                                    <div class="user-avatar-table">SJ</div>
+                                    <div class="user-details-table">
+                                        <div class="user-name-table">Sarah Johnson</div>
+                                        <div class="user-email-table">sarah.johnson@example.com</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Today, 10:23 AM</td>
+                            <td>Guar</td>
+                            <td>Chrome / Windows</td>
+                            <td><span class="status-badge status-active">Inactive</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="pagination">
+                    <div class="pagination-info">Showing 5 of 42 entries</div>
+                    <div class="pagination-controls">
+                        <button class="pagination-btn">Previous</button>
+                        <button class="pagination-btn active">1</button>
+                        <button class="pagination-btn">2</button>
+                        <button class="pagination-btn">3</button>
+                        <button class="pagination-btn">Next</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- System Logs -->
+<div class="monitoring-section">
+    <div class="section-header">
+        <h3>System Logs</h3>
+        <button class="btn-view-all">View All</button>
+    </div>
+    <div class="system-logs">
+        <!-- Password Reset Attempt -->
+        <div class="log-item">
+            <div class="log-icon warning">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <div class="log-content">
+                <div class="log-title">Password Reset Attempt</div>
+                <div class="log-desc">Multiple failed password reset attempts for user davidwilson@example.com</div>
+                <div class="log-time">Today, 10:23 AM</div>
+            </div>
+        </div>
+        
+        <!-- New User Registration -->
+        <div class="log-item">
+            <div class="log-icon success">
+                <i class="fas fa-user-plus"></i>
+            </div>
+            <div class="log-content">
+                <div class="log-title">New User Registration</div>
+                <div class="log-desc">New user login.kim@example.com registered successfully</div>
+                <div class="log-time">Yesterday, 11:30 AM</div>
+            </div>
+        </div>
+        
+        <!-- Account Deactivated -->
+        <div class="log-item">
+            <div class="log-icon danger">
+                <i class="fas fa-user-slash"></i>
+            </div>
+            <div class="log-content">
+                <div class="log-title">Account Deactivated</div>
+                <div class="log-desc">Admin deactivated account for user robert.thongson@example.com</div>
+                <div class="log-time">Yesterday, 3:45 PM</div>
+            </div>
+        </div>
+    </div>
+</div>
+        </div>
+
+        <!-- Right Column -->
+        <div class="monitoring-right-column">
+            <!-- Real-Time Sessions -->
+            <div class="monitoring-section real-time-sessions">
+                <div class="section-header">
+                    <h3>Real-Time Sessions</h3>
+                    <div class="session-count-badge">12 active users</div>
+                </div>
+                <div class="sessions-list">
+                    <div class="session-item">
+                        <div class="session-user">
+                            <div class="session-avatar">SJ</div>
+                            <div class="session-info">
+                                <div class="session-name">Sarah Johnson</div>
+                                <div class="session-activity">Marketing Dashboard</div>
+                            </div>
+                        </div>
+                        <div class="session-time">21m</div>
+                    </div>
+                    <div class="session-item">
+                        <div class="session-user">
+                            <div class="session-avatar">SJ</div>
+                            <div class="session-info">
+                                <div class="session-name">Sarah Johnson</div>
+                                <div class="session-activity">Marketing Dashboard</div>
+                            </div>
+                        </div>
+                        <div class="session-time">21m</div>
+                    </div>
+                    <div class="session-item">
+                        <div class="session-user">
+                            <div class="session-avatar">SJ</div>
+                            <div class="session-info">
+                                <div class="session-name">Sarah Johnson</div>
+                                <div class="session-activity">Marketing Dashboard</div>
+                            </div>
+                        </div>
+                        <div class="session-time">21m</div>
+                    </div>
+                </div>
+                <button class="btn-view-all">View All Active Users</button>
+            </div>
+
+            <!-- Most Active Users -->
+            <div class="monitoring-section most-active-users">
+                <div class="section-header">
+                    <h3>Most Active Users</h3>
+                </div>
+                <div class="active-users-list">
+                    <div class="active-user-card">
+                        <div class="active-user-info">
+                            <div class="active-user-avatar">SJ</div>
+                            <div class="active-user-details">
+                                <div class="active-user-name">Sarah Johnson</div>
+                                <div class="active-user-role">Marketing Manager</div>
+                            </div>
+                        </div>
+                        <div class="active-user-stats">
+                            <div class="active-user-count">127</div>
+                            <div class="active-user-label">actions today</div>
+                        </div>
+                    </div>
+                    <!-- Add more active users... -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+     <!-- Device Monitoring Section -->
+    <div id="deviceMonitoringView" class="page-view" style="display: none;">
+        <div class="page-header">
+            <h2>Device Monitoring</h2>
+            <p>Monitor user detecting potential issues, and enhancing security</p>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="device-summary">
+            <div class="summary-card">
+                <h3>Total Devices</h3>
+                <p>124</p>
+                <span class="summary-change">+5% from last month</span>
+            </div>
+            <div class="summary-card">
+                <h3>Online Devices</h3>
+                <p>198</p>
+                <span class="summary-change">80% of total devices</span>
+            </div>
+            <div class="summary-card warning">
+                <h3>Warning Status</h3>
+                <p>12</p>
+                <span class="summary-change">Needs attention</span>
+            </div>
+            <div class="summary-card offline">
+                <h3>Offline Devices</h3>
+                <p>7</p>
+                <span class="summary-change">+2 more than yesterday</span>
+            </div>
+        </div>
+
+        <!-- Device Table -->
+        <div class="device-table-container">
+            <div class="table-header">
+                <div class="view-toggle">
+                    <button class="view-btn">Grid View</button>
+                    <button class="view-btn active">Table View</button>
+                </div>
+                <div class="table-controls">
+                    <div class="search-container">
+                        <input type="text" class="search-bar" placeholder="Search devices...">
+                    </div>
+                    <button class="filter-button">Filter</button>
+                    <button class="add-device-button">Add Device</button>
+                </div>
+            </div>
+
+            <table class="device-table">
+                <thead>
+                    <tr>
+                        <th>Device Name</th>
+                        <th>Assigned User</th>
+                        <th>Status</th>
+                        <th>Last Sync</th>
+                        <th>Health</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Oppo A16</td>
+                        <td>John Dela Cruz</td>
+                        <td><span class="status online"><i class="fas fa-circle"></i> Online</span></td>
+                        <td>3 min ago</td>
+                        <td><span class="health good"><i class="fas fa-check-circle"></i> Good</span></td>
+                        <td>
+                            <button class="action-button view">View</button>
+                            <button class="action-button restart">Restart</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Samsung S24</td>
+                        <td>Maria Reyes</td>
+                        <td><span class="status offline"><i class="fas fa-circle"></i> Offline</span></td>
+                        <td>2 days ago</td>
+                        <td><span class="health critical"><i class="fas fa-exclamation-triangle"></i> Critical</span></td>
+                        <td>
+                            <button class="action-button view">View</button>
+                            <button class="action-button notify">Notify</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Realme c53</td>
+                        <td>Carlos Mendoza</td>
+                        <td><span class="status online"><i class="fas fa-circle"></i> Online</span></td>
+                        <td>12 min ago</td>
+                        <td><span class="health warning"><i class="fas fa-exclamation-triangle"></i> Warning</span></td>
+                        <td>
+                            <button class="action-button view">View</button>
+                            <button class="action-button restart">Restart</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Huawei Nova 11i</td>
+                        <td>Anna Lim</td>
+                        <td><span class="status online"><i class="fas fa-circle"></i> Online</span></td>
+                        <td>1 hour ago</td>
+                        <td><span class="health good"><i class="fas fa-check-circle"></i> Good</span></td>
+                        <td>
+                            <button class="action-button view">View</button>
+                            <button class="action-button restart">Restart</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Samsung A06</td>
+                        <td>Miguel Santos</td>
+                        <td><span class="status offline"><i class="fas fa-circle"></i> Offline</span></td>
+                        <td>30 min ago</td>
+                        <td><span class="health warning"><i class="fas fa-exclamation-triangle"></i> Warning</span></td>
+                        <td>
+                            <button class="action-button view">View</button>
+                            <button class="action-button restart">Restart</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="pagination">
+                <div class="pagination-info">Showing 1 to 5 of 124 results</div>
+                <div class="pagination-controls">
+                    <button class="pagination-button">Previous</button>
+                    <button class="pagination-button active">1</button>
+                    <button class="pagination-button">2</button>
+                    <button class="pagination-button">3</button>
+                    <span class="pagination-ellipsis">...</span>
+                    <button class="pagination-button">25</button>
+                    <button class="pagination-button">Next</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <!-- Alerts & Notifications Section (hidden when not active) -->
+    <div id="alertsNotifications" class="page-view">
+        <div class="page-header">
+            <h2>Alerts & Notifications</h2>
+            <p>Monitor and manage user important information for Mob App</p>
+        </div>
+
+        <!-- Unusual Activity Alerts -->
+        <div class="alerts-section">
+            <div class="section-header">
+                <h3>Unusual Activity Alerts</h3>
+                <div class="alerts-controls">
+                    <button class="btn-refresh"><i class="fas fa-sync-alt"></i> Refresh</button>
+                    <button class="btn-filter"><i class="fas fa-filter"></i> Filter</button>
+                </div>
+            </div>
+
+            <div class="alerts-table-container">
+                <table class="alerts-table">
+                    <thead>
+                        <tr>
+                            <th>Alert ID</th>
+                            <th>Type</th>
+                            <th>User</th>
+                            <th>Description</th>
+                            <th>Time</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#A-7829</td>
+                            <td><span class="alert-type tape">TAPE</span></td>
+                            <td>marcos.johnson@example.com</td>
+                            <td>Multiple failed login attempts from unusual location</td>
+                            <td>10 mins ago</td>
+                            <td>
+                                <button class="btn-action resolve">Resolve</button>
+                                <button class="btn-action investigate">Investigate</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#A-7828</td>
+                            <td><span class="alert-type bus">BUS</span></td>
+                            <td>sarah.parker@example.com</td>
+                            <td>Bulk data export outside business hours</td>
+                            <td>1 hour ago</td>
+                            <td>
+                                <button class="btn-action resolve">Resolve</button>
+                                <button class="btn-action investigate">Investigate</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#A-7827</td>
+                            <td><span class="alert-type access">ACCESS</span></td>
+                            <td>david.miller@example.com</td>
+                            <td>Attempted access to restricted admin sites</td>
+                            <td>3 hours ago</td>
+                            <td>
+                                <button class="btn-action resolve">Resolve</button>
+                                <button class="btn-action investigate">Investigate</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#A-7826</td>
+                            <td><span class="alert-type system">SYSTEM</span></td>
+                            <td>jennifer.wong@example.com</td>
+                            <td>Database connection timeout detected</td>
+                            <td>5 hours ago</td>
+                            <td>
+                                <button class="btn-action resolve">Resolve</button>
+                                <button class="btn-action investigate">Investigate</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="alerts-footer">
+                <p>Showing 4 of 42 alerts</p>
+            </div>
+        </div>
+
+        <!-- Notification Management -->
+        <div class="notification-management">
+            <div class="send-notification">
+                <h3>Send Notification</h3>
+                <form id="sendNotificationForm">
+                    <div class="form-group">
+                        <label for="notificationTitle">Notification Title</label>
+                        <input type="text" id="notificationTitle" placeholder="Enter notification title">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="notificationMessage">Message</label>
+                        <textarea id="notificationMessage" placeholder="Enter notification message"></textarea>
+                        <div class="char-count">0/500 characters</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="notificationRecipients">Recipients</label>
+                        <select id="notificationRecipients">
+                            <option>All Users</option>
+                            <option>Administrators</option>
+                            <option>Specific Users</option>
+                        </select>
+                    </div>
+                    
+                    
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="sendAsEmail"> Also send as email
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="btn-send">Send Notification</button>
+                </form>
+            </div>
+            
+            <div class="recent-notifications">
+                <h3>Recent Notifications</h3>
+                <div class="notifications-list">
+                    <div class="notification-item">
+                        <h4>System Maintenance:</h4>
+                        <p>Start 2 hours ago - All Users</p>
+                    </div>
+                    <div class="notification-item">
+                        <h4>Security Update Required:</h4>
+                        <p>Sort Volatility - Administrator</p>
+                    </div>
+                    <div class="notification-item">
+                        <h4>New Feature Release:</h4>
+                        <p>Sort 3 days ago - All Users</p>
+                    </div>
+                </div>
+                <button class="btn-view-all">View all notifications</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+<!-- Feedback & Support View -->
+<div id="feedbackSupportView" class="page-view" style="display: none;">
+    <div class="page-header">
+        <h2>Feedback & Support Requests</h2>
+        <p>Manage and respond to user-submitted feedback and bug reports</p>
+    </div>
+
+    <!-- Search and Filters -->
+    <div class="feedback-controls">
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search feedback by keyword, user, or date...">
+        </div>
+        <div class="filter-controls">
+            <select class="filter-dropdown">
+                <option>All Status</option>
+                <option>Open</option>
+                <option>In Progress</option>
+                <option>Resolved</option>
+                <option>Closed</option>
+            </select>
+            <select class="filter-dropdown">
+                <option>All Types</option>
+                <option>Bug Report</option>
+                <option>Feature Request</option>
+                <option>General Feedback</option>
+                <option>Technical Issue</option>
+            </select>
+            <button class="btn-primary"><i class="fas fa-plus"></i> New Ticket</button>
+        </div>
+    </div>
+
+    <!-- Feedback List -->
+    <div class="feedback-list">
+        <!-- Feedback Item 1 -->
+        <div class="feedback-item">
+            <div class="feedback-header">
+                <div class="feedback-title">
+                    <h3>Dashboard Analysis Not Loading</h3>
+                    <div class="feedback-meta">
+                        <span class="feedback-author">Submitted by <strong>Emily Chen</strong></span>
+                        <span class="feedback-time">2 hours ago</span>
+                    </div>
+                </div>
+                <div class="feedback-status">
+                    <span class="status-badge status-in-progress">In Progress</span>
+                    <span class="priority-badge priority-high">High</span>
+                </div>
+            </div>
+            
+            <div class="feedback-content">
+                <p>The analysis dashboard is showing a blank screen when I try to load historical data from last month. I've tried refreshing and using different browsers but this issue persists.</p>
+            </div>
+
+            <div class="feedback-details">
+                <div class="detail-item">
+                    <span class="detail-label">Domain Info:</span>
+                    <span class="detail-value">Organization</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">User ID:</span>
+                    <span class="detail-value">522244</span>
+                </div>
+            </div>
+
+            <div class="feedback-conversation">
+                <div class="response-item admin-response">
+                    <div class="response-avatar">SN</div>
+                    <div class="response-content">
+                        <div class="response-header">
+                            <span class="response-author">Sarah Johnson (Admin)</span>
+                            <span class="response-time">20 minutes ago</span>
+                        </div>
+                        <div class="response-message">
+                            Hi Emily, I'm looking into this issue now. It appears to be a potential problem with the data processing pipeline for historical analytics. Our team is working on a fix and we should have it resolved within the next hour. I'll update you once it's fixed.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="feedback-actions">
+                <div class="reply-section">
+                    <textarea placeholder="Add a reply..." rows="2"></textarea>
+                    <button class="btn-reply">Post Reply</button>
+                </div>
+                <div class="action-buttons">
+                    <button class="btn-action"><i class="fas fa-edit"></i> Edit</button>
+                    <button class="btn-action"><i class="fas fa-check"></i> Resolve</button>
+                    <button class="btn-action"><i class="fas fa-archive"></i> Archive</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feedback Item 2 -->
+        <div class="feedback-item">
+            <div class="feedback-header">
+                <div class="feedback-title">
+                    <h3>Positive Feedback on New Report Feature</h3>
+                    <div class="feedback-meta">
+                        <span class="feedback-author">Submitted by <strong>Robert Taylor</strong></span>
+                        <span class="feedback-time">4 days ago</span>
+                    </div>
+                </div>
+                <div class="feedback-status">
+                    <span class="status-badge status-resolved">Resolved</span>
+                    <span class="priority-badge priority-low">Low</span>
+                </div>
+            </div>
+            
+            <div class="feedback-content">
+                <p>I wanted to share some positive feedback about the new data export feature. The ability to export in multiple formats has saved me hours of work each week. The CSV formatting is perfect for our internal reporting needs. Great work on this update!</p>
+            </div>
+
+            <div class="feedback-details">
+                <div class="detail-item">
+                    <span class="detail-label">Domain Info:</span>
+                    <span class="detail-value">Windows 11+</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">User ID:</span>
+                    <span class="detail-value">479292</span>
+                </div>
+            </div>
+
+            <div class="feedback-conversation">
+                <div class="response-item admin-response">
+                    <div class="response-avatar">AJ</div>
+                    <div class="response-content">
+                        <div class="response-header">
+                            <span class="response-author">Alex Johnson (Admin)</span>
+                            <span class="response-time">4 days ago</span>
+                        </div>
+                        <div class="response-message">
+                            Hi Robert, thank you so much for your positive feedback! We're delighted to hear that the new export feature is making your workflow more efficient. We designed it specifically with users like you in mind. If you have any other suggestions for improvements, please don't hesitate to share them here!
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="feedback-actions">
+                <div class="reply-section">
+                    <textarea placeholder="Add a reply..." rows="2"></textarea>
+                    <button class="btn-reply">Post Reply</button>
+                </div>
+                <div class="action-buttons">
+                    <button class="btn-action"><i class="fas fa-edit"></i> Edit</button>
+                    <button class="btn-action"><i class="fas fa-check"></i> Resolve</button>
+                    <button class="btn-action"><i class="fas fa-archive"></i> Archive</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pagination -->
+    <div class="feedback-pagination">
+        <div class="pagination-info">
+            Showing: 4 of 23 Feedback Items
+        </div>
+        <div class="pagination-controls">
+            <button class="pagination-btn">Previous</button>
+            <button class="pagination-btn active">1</button>
+            <button class="pagination-btn">2</button>
+            <button class="pagination-btn">3</button>
+            <button class="pagination-btn">Next</button>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+ <!-- Settings View -->
+    <div id="settingsView" class="page-view"  style="display: none;">
+        <div class="page-header">
+            <h2>Settings & Configuration</h2>
+            <p>Manage system roles, permissions, and application settings</p>
+        </div>
+
+        <div class="settings-content">
+            <!-- Role & Permissions Section -->
+            <div class="settings-section">
+                <h3 class="section-title">Role & Permissions</h3>
+                
+                <div class="permissions-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>User Roles</th>
+                                <th>Permissions</th>
+                                <th>Admin</th>
+                                <th>Manage</th>
+                                <th>Editor</th>
+                                <th>Viewer</th>
+                                <th>Guest</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Administrator</td>
+                                <td>Full system access</td>
+                                <td><input type="checkbox" checked></td>
+                                <td><input type="checkbox" checked></td>
+                                <td><input type="checkbox" checked></td>
+                                <td><input type="checkbox" checked></td>
+                                <td><input type="checkbox"></td>
+                            </tr>
+                            <tr>
+                                <td>Manager</td>
+                                <td>Manage users & reports</td>
+                                <td><input type="checkbox"></td>
+                                <td><input type="checkbox" checked></td>
+                                <td><input type="checkbox" checked></td>
+                                <td><input type="checkbox" checked></td>
+                                <td><input type="checkbox"></td>
+                            </tr>
+                            <tr>
+                                <td>Editor</td>
+                                <td>Edit reports</td>
+                                <td><input type="checkbox"></td>
+                                <td><input type="checkbox"></td>
+                                <td><input type="checkbox" checked></td>
+                                <td><input type="checkbox" checked></td>
+                                <td><input type="checkbox"></td>
+                            </tr>
+                            <tr>
+                                <td>Viewer</td>
+                                <td>View reports only</td>
+                                <td><input type="checkbox"></td>
+                                <td><input type="checkbox"></td>
+                                <td><input type="checkbox"></td>
+                                <td><input type="checkbox" checked></td>
+                                <td><input type="checkbox"></td>
+                            </tr>
+                            <tr>
+                                <td>Guest</td>
+                                <td>Limited access</td>
+                                <td><input type="checkbox"></td>
+                                <td><input type="checkbox"></td>
+                                <td><input type="checkbox"></td>
+                                <td><input type="checkbox"></td>
+                                <td><input type="checkbox" checked></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- General Settings Section -->
+            <div class="settings-section">
+                <h3 class="section-title">General Settings</h3>
+                
+                <div class="settings-grid">
+                    <div class="setting-group">
+                        <label>Application Name</label>
+                        <input type="text" value="HydroVerde Admin" class="setting-input">
+                    </div>
+                    <div class="setting-group">
+                        <label>Default Language</label>
+                        <select class="setting-select">
+                            <option>English (US)</option>
+                            <option>Spanish</option>
+                            <option>French</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Security Settings Section -->
+            <div class="settings-section">
+                <h3 class="section-title">Security Settings</h3>
+                
+                <div class="settings-grid">
+                    <div class="setting-group">
+                        <label class="checkbox-container">
+                            <input type="checkbox" checked>
+                            <span class="checkmark"></span>
+                            Two-Factor Authentication
+                        </label>
+                    </div>
+                    <div class="setting-group">
+                        <label>Session Timeout Duration (minutes)</label>
+                        <input type="number" value="30" class="setting-input" min="5">
+                    </div>
+                    <div class="setting-group">
+                        <label class="checkbox-container">
+                            <input type="checkbox">
+                            <span class="checkmark"></span>
+                            IP Restriction
+                        </label>
+                    </div>
+                    <div class="setting-group">
+                        <label class="checkbox-container">
+                            <input type="checkbox" checked>
+                            <span class="checkmark"></span>
+                            API Key Authorization
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- UI Settings Section -->
+            <div class="settings-section">
+                <h3 class="section-title">UI Settings</h3>
+                
+                <div class="settings-grid">
+                    <div class="setting-group">
+                        <label>Timezone</label>
+                        <select class="setting-select">
+                            <option>UTC (Coordinated Universal Time)</option>
+                            <option>EST</option>
+                            <option>PST</option>
+                        </select>
+                    </div>
+                    <div class="setting-group">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="darkModeToggle">
+                            <span class="checkmark"></span>
+                            Enable Dark Mode
+                        </label>
+                    </div>
+                    <div class="setting-group">
+                        <label class="checkbox-container">
+                            <input type="checkbox" checked>
+                            <span class="checkmark"></span>
+                            Enable Notifications
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Email Settings Section -->
+            <div class="settings-section">
+                <h3 class="section-title">Email Settings</h3>
+                
+                <div class="settings-grid">
+                    <div class="setting-group">
+                        <label>SMTP Server</label>
+                        <input type="text" value="smtp.hydroverde.com" class="setting-input">
+                    </div>
+                    <div class="setting-group">
+                        <label>SMTP Port</label>
+                        <input type="number" value="587" class="setting-input">
+                    </div>
+                    <div class="setting-group">
+                        <label>Sender Email</label>
+                        <input type="email" value="noreply@hydroverde.com" class="setting-input">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Appearance Settings Section -->
+            <div class="settings-section">
+                <h3 class="section-title">Appearance</h3>
+                
+                <div class="settings-grid">
+                    <div class="setting-group">
+                        <label>Primary Color</label>
+                        <input type="color" value="#3182ce" class="setting-color">
+                    </div>
+                    <div class="setting-group">
+                        <label>Font Size</label>
+                        <select class="setting-select">
+                            <option>Small</option>
+                            <option selected>Medium</option>
+                            <option>Large</option>
+                        </select>
+                    </div>
+                    <div class="setting-group">
+                        <label class="checkbox-container">
+                            <input type="checkbox" checked>
+                            <span class="checkmark"></span>
+                            Show Help Tips
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="settings-actions">
+                <div class="app-info">
+                    <span>www.hydroverdeadmin.com</span>
+                </div>
+                <div class="action-buttons">
+                    <button class="btn-secondary">Reset to Default</button>
+                    <button class="btn-primary">Save Settings</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+    <!-- Logout Confirmation Modal -->
+    <div id="logoutModal" class="modal">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Confirm Logout</h2>
+        <p>Are you sure you want to logout from HydroVerde Admin?</p>
+        <div class="modal-buttons">
+          <button id="cancelLogout" class="btn-cancel">Cancel</button>
+          <button id="confirmLogout" class="btn-confirm">Logout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <script src="script.js"></script>
+</body>
+</html>
